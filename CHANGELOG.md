@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- The website studio.helveticlabs.org has its own look: light Paper by default with a Graphite
+  switch for the whole page, a bar like the editor's tabs, the ridge from the icon above the
+  first screenshot, and a "What's inside" tour whose picture changes as you scroll.
+
 ## 0.1.0 (2026-12-08)
 
 The first version of HelveticLabs Studio.

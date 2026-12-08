@@ -71,7 +71,14 @@ does not ask.
 
 <https://studio.helveticlabs.org> is the static page in `site/`, on the Vercel project
 `helveticlabs-studio-site` (team helveticlabs). The project is **not linked to Git** on purpose; a
-Git build would deploy an empty site. Deploy by hand:
+Git build would deploy an empty site.
+
+The site has its own look on purpose, not the one of the other HelveticLabs sites (Codescry and
+friends use dark pages with big all-caps type). It wears Studio's Paper theme, a Graphite switch
+recolours the whole page and the screenshots, the bar is an editor tab strip, the red ridge comes
+from the icon, and the type is Inter in sentence case. Keep it that way when sections change.
+
+Deploy by hand:
 
 ```sh
 npm run screenshots && npm run site:images   # only when the look changed

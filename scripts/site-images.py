@@ -2,7 +2,7 @@
 
 Input:  site/shots-src/<scene>-<theme>.png  (2400x1500, from `npm run screenshots`)
 Output: site/public/shots/<scene>-<theme>-{1200,2400}.webp
-        site/public/og-card.png              (1200x630, from home-dark)
+        site/public/og-card.png              (1200x630, from home-light)
         site/public/{icon.svg,favicon.ico,apple-touch-icon.png}
 
 Run: npm run site:images
@@ -24,6 +24,8 @@ SCENES = ["home", "editor", "markdown", "quickopen"]
 THEMES = ["dark", "light"]
 WIDTHS = [1200, 2400]
 GRAPHITE = (12, 13, 16)
+# The site opens in Paper, so the link preview does too: the bar colour #ebe8e1 as the frame.
+PAPER_BAND = (235, 232, 225)
 
 
 def webp(img: Image.Image, width: int, dest: Path) -> None:
@@ -34,7 +36,7 @@ def webp(img: Image.Image, width: int, dest: Path) -> None:
 
 def og_card(home: Image.Image, dest: Path) -> None:
     # The top of the Home page carries the wordmark, so a framed crop of it is the card.
-    card = Image.new("RGB", (1200, 630), GRAPHITE)
+    card = Image.new("RGB", (1200, 630), PAPER_BAND)
     inner_w = 1120
     shot = home.resize((inner_w, round(home.height * inner_w / home.width)), Image.Resampling.LANCZOS)
     shot = shot.crop((0, 0, inner_w, 590))
@@ -56,7 +58,7 @@ def main() -> int:
                 dest = SHOTS / f"{scene}-{theme}-{width}.webp"
                 webp(img, width, dest)
                 total += dest.stat().st_size
-    og_card(Image.open(SRC / "home-dark.png").convert("RGB"), PUBLIC / "og-card.png")
+    og_card(Image.open(SRC / "home-light.png").convert("RGB"), PUBLIC / "og-card.png")
 
     shutil.copyfile(ICONS / "icon.svg", PUBLIC / "icon.svg")
     shutil.copyfile(ICONS / "app.ico", PUBLIC / "favicon.ico")
