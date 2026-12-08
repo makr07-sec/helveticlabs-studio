@@ -1,0 +1,240 @@
+/* HelveticLabs Studio Markdown reader. Loaded after the built-in preview CSS. Font and size come
+   from markdown.preview.* settings; this file sets the reading column and the details. */
+@import url("fonts/fonts.css");
+
+:root {
+  --hls-accent: var(--vscode-button-background, #e5484d);
+  --hls-line: var(--vscode-widget-border, rgba(127, 127, 127, 0.22));
+  --hls-soft: var(--vscode-editorWidget-background, rgba(127, 127, 127, 0.08));
+  --hls-mono: "JetBrains Mono Variable", var(--vscode-editor-font-family), Consolas, monospace;
+  --hls-display: "Archivo Variable", "Inter Variable", var(--markdown-font-family), sans-serif;
+}
+
+html,
+body {
+  padding: 0 32px;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+body {
+  padding-top: 32px;
+}
+
+.markdown-body {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-bottom: 64px;
+}
+
+/* headings: calm, tight, one display face for the top two levels */
+h1,
+h2 {
+  font-family: var(--hls-display);
+  font-stretch: 110%;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 2em;
+  font-weight: 750;
+  margin-top: 0.2em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--hls-line);
+}
+
+h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+  margin-top: 1.9em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--hls-line);
+}
+
+h3 {
+  font-size: 1.15em;
+  font-weight: 650;
+  margin-top: 1.6em;
+}
+
+h4,
+h5,
+h6 {
+  font-weight: 650;
+  margin-top: 1.4em;
+}
+
+h1 + h2 {
+  margin-top: 1em;
+}
+
+p,
+ul,
+ol {
+  margin-bottom: 0.9em;
+}
+
+li + li {
+  margin-top: 0.25em;
+}
+
+li > p {
+  margin-bottom: 0.4em;
+}
+
+strong {
+  font-weight: 650;
+}
+
+a {
+  color: var(--vscode-textLink-foreground);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+}
+
+hr {
+  height: 1px;
+  border: 0;
+  background: var(--hls-line);
+  margin: 2em 0;
+}
+
+/* quotes: red rule, soft card */
+blockquote {
+  margin: 1.2em 0;
+  padding: 0.7em 1.1em;
+  border-left: 3px solid var(--hls-accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--hls-soft);
+  color: inherit;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+/* code */
+code {
+  font-family: var(--hls-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--hls-soft);
+}
+
+pre,
+pre:not(.hljs) {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--hls-line);
+  background: var(--vscode-textCodeBlock-background, var(--hls-soft));
+  line-height: 1.55;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.84em;
+}
+
+/* tables: full width, zebra rows, wrap instead of overflow */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 1.2em 0;
+  border: 1px solid var(--hls-line);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 0.94em;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border: 0;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+table > thead > tr > th {
+  font-weight: 650;
+  background: var(--hls-soft);
+  border-bottom: 1px solid var(--hls-line);
+}
+
+table > tbody > tr + tr > td {
+  border-top: 1px solid color-mix(in srgb, var(--hls-line) 60%, transparent);
+}
+
+table > tbody > tr:nth-child(even) > td {
+  background: color-mix(in srgb, var(--hls-soft) 55%, transparent);
+}
+
+/* task lists */
+.contains-task-list {
+  padding-left: 1.6em;
+}
+
+.task-list-item {
+  list-style: none;
+}
+
+.task-list-item-checkbox {
+  accent-color: var(--hls-accent);
+  margin-right: 0.45em;
+}
+
+.hls-check {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin: 0 0.55em 0 -1.4em;
+  vertical-align: -0.14em;
+  border-radius: 5px;
+  border: 1.5px solid color-mix(in srgb, currentColor 45%, transparent);
+  box-sizing: border-box;
+}
+
+.hls-check-done {
+  border-color: var(--hls-accent);
+  background: var(--hls-accent)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E")
+    center / 80% no-repeat;
+}
+
+.task-list-item:has(> .hls-check-done),
+.task-list-item:has(> p > .hls-check-done) {
+  color: color-mix(in srgb, currentColor 62%, transparent);
+}
+
+img {
+  border-radius: 10px;
+}
+
+mark {
+  background: color-mix(in srgb, var(--hls-accent) 25%, transparent);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 0.15em;
+}
+
+::selection {
+  background: var(--vscode-editor-selectionBackground);
+}
+
+@media (max-width: 520px) {
+  html,
+  body {
+    padding: 0 16px;
+  }
+  body {
+    padding-top: 20px;
+  }
+}

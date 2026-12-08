@@ -1,0 +1,35 @@
+{
+  "name": "helveticlabs-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "HelveticLabs Studio: a local-first editor built on VSCodium, with Claude Code.",
+  "type": "module",
+  "scripts": {
+    "themes": "node scripts/gen-themes.mjs",
+    "icons": "python scripts/make-icons.py",
+    "build": "node scripts/build.mjs",
+    "installer": "node scripts/installer.mjs",
+    "dist": "npm run build && npm run installer",
+    "check-upstream": "node scripts/check-upstream.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "import-settings": "node scripts/import-vscode-settings.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "site:images": "python scripts/site-images.py",
+    "site:dev": "vite --config site/vite.config.mjs",
+    "site:build": "vite build --config site/vite.config.mjs",
+    "site:preview": "vite preview --config site/vite.config.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "innosetup": "^6.4.1",
+    "markdown-it": "^14.3.3",
+    "playwright-core": "^1.65.2",
+    "rcedit": "^5.0.2",
+    "vite": "^7.3.8"
+  }
+}

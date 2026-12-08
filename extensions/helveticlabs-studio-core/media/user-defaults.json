@@ -1,0 +1,10 @@
+{
+  "$comment": "Application- and machine-scope settings. Extensions cannot default these (VS Code drops them), so Studio writes each once into the user settings on first start, only where the user has no value. Removing one later is respected.",
+  "settings": {
+    "workbench.welcomePage.walkthroughs.openOnInstall": false,
+    "telemetry.telemetryLevel": "off",
+    "workbench.enableExperiments": false,
+    "update.mode": "none",
+    "update.showReleaseNotes": false
+  }
+}

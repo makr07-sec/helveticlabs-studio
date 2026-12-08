@@ -1,0 +1,192 @@
+{
+  "name": "helveticlabs-studio-core",
+  "displayName": "HelveticLabs Studio",
+  "description": "Themes, defaults, Home page and Markdown reader for HelveticLabs Studio.",
+  "version": "0.1.0",
+  "publisher": "helveticlabs",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Themes",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:helveticlabsStudio.home"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "themes": [
+      {
+        "label": "HelveticLabs Graphite",
+        "uiTheme": "vs-dark",
+        "path": "./themes/graphite-dark.json"
+      },
+      {
+        "label": "HelveticLabs Paper",
+        "uiTheme": "vs",
+        "path": "./themes/paper-light.json"
+      }
+    ],
+    "markdown.previewStyles": [
+      "./media/markdown.css"
+    ],
+    "markdown.markdownItPlugins": true,
+    "configuration": {
+      "title": "HelveticLabs Studio",
+      "properties": {
+        "helveticlabsStudio.projectsRoot": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Folder whose git repositories show as projects on the Home page."
+        },
+        "helveticlabsStudio.showHomeOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Open the Home page when a window starts without open editors."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "workbench.colorTheme": "HelveticLabs Graphite",
+      "workbench.preferredDarkColorTheme": "HelveticLabs Graphite",
+      "workbench.preferredLightColorTheme": "HelveticLabs Paper",
+      "workbench.iconTheme": "symbols",
+      "workbench.activityBar.location": "top",
+      "workbench.secondarySideBar.defaultVisibility": "visible",
+      "workbench.startupEditor": "none",
+      "workbench.tips.enabled": false,
+      "workbench.editor.empty.hint": "hidden",
+      "workbench.list.smoothScrolling": true,
+      "workbench.tree.indent": 14,
+      "workbench.tree.renderIndentGuides": "onHover",
+      "workbench.layoutControl.enabled": true,
+      "window.commandCenter": true,
+      "window.titleSeparator": " · ",
+      "editor.fontFamily": "'JetBrains Mono Variable', 'JetBrains Mono', Consolas, monospace",
+      "editor.fontSize": 14,
+      "editor.lineHeight": 1.65,
+      "editor.fontLigatures": true,
+      "editor.minimap.enabled": false,
+      "editor.cursorBlinking": "smooth",
+      "editor.cursorSmoothCaretAnimation": "on",
+      "editor.cursorWidth": 2,
+      "editor.smoothScrolling": true,
+      "editor.renderLineHighlight": "all",
+      "editor.bracketPairColorization.enabled": true,
+      "editor.guides.bracketPairs": "active",
+      "editor.stickyScroll.enabled": true,
+      "editor.padding.top": 12,
+      "editor.overviewRulerBorder": false,
+      "editor.hideCursorInOverviewRuler": true,
+      "editor.scrollbar.verticalScrollbarSize": 10,
+      "editor.scrollbar.horizontalScrollbarSize": 10,
+      "[markdown]": {
+        "editor.wordWrap": "on"
+      },
+      "terminal.integrated.fontFamily": "'JetBrains Mono Variable', Consolas, monospace",
+      "terminal.integrated.fontSize": 13,
+      "terminal.integrated.cursorStyle": "line",
+      "terminal.integrated.smoothScrolling": true,
+      "explorer.compactFolders": false,
+      "markdown.preview.fontFamily": "'Inter Variable', Inter, 'Segoe UI', sans-serif",
+      "markdown.preview.fontSize": 15,
+      "markdown.preview.lineHeight": 1.7,
+      "workbench.editorAssociations": {
+        "*.md": "vscode.markdown.preview.editor"
+      },
+      "telemetry.feedback.enabled": false,
+      "workbench.settings.enableNaturalLanguageSearch": false,
+      "chat.disableAIFeatures": true,
+      "claudeCode.preferredLocation": "sidebar",
+      "gitlens.ai.enabled": false,
+      "gitlens.gitkraken.mcp.autoEnabled": false,
+      "gitlens.telemetry.enabled": false,
+      "gitlens.showWhatsNewAfterUpgrades": false,
+      "gitlens.launchpad.indicator.enabled": false,
+      "gitlens.launchpad.indicator.polling.enabled": false,
+      "gitlens.mode.statusBar.enabled": false,
+      "gitlens.codeLens.enabled": false,
+      "python.experiments.enabled": false
+    },
+    "commands": [
+      {
+        "command": "helveticlabsStudio.home",
+        "title": "Home",
+        "category": "Studio",
+        "icon": "$(home)"
+      },
+      {
+        "command": "helveticlabsStudio.markdown.edit",
+        "title": "Edit Markdown",
+        "category": "Studio",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "helveticlabsStudio.markdown.read",
+        "title": "Read Markdown",
+        "category": "Studio",
+        "icon": "$(book)"
+      },
+      {
+        "command": "helveticlabsStudio.markdown.toggle",
+        "title": "Toggle Markdown Reader",
+        "category": "Studio"
+      },
+      {
+        "command": "helveticlabsStudio.installDefaults",
+        "title": "Install Recommended Extensions",
+        "category": "Studio"
+      },
+      {
+        "command": "helveticlabsStudio.applyDefaults",
+        "title": "Re-apply Studio Defaults",
+        "category": "Studio"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "helveticlabsStudio.markdown.edit",
+          "when": "activeCustomEditorId == 'vscode.markdown.preview.editor'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "helveticlabsStudio.markdown.read",
+          "when": "resourceLangId == markdown && !activeCustomEditorId",
+          "group": "navigation@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "helveticlabsStudio.markdown.edit",
+          "when": "activeCustomEditorId == 'vscode.markdown.preview.editor'"
+        },
+        {
+          "command": "helveticlabsStudio.markdown.read",
+          "when": "resourceLangId == markdown && !activeCustomEditorId"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "helveticlabsStudio.home",
+        "key": "ctrl+alt+h"
+      },
+      {
+        "command": "helveticlabsStudio.markdown.toggle",
+        "key": "ctrl+alt+m",
+        "when": "resourceLangId == markdown || activeCustomEditorId == 'vscode.markdown.preview.editor'"
+      }
+    ]
+  }
+}
