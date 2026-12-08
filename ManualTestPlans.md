@@ -42,7 +42,7 @@ and Claude Code (Anthropic).
 | Markdown reader | `src/markdown.js`, `src/taskLists.js`, `media/markdown.css` | TC-014–TC-017 |
 | Privacy | `branding/product.json`, defaults | TC-018 |
 | Settings import | `scripts/import-vscode-settings.mjs` | TC-023 |
-| Site | `site/*`, `scripts/site-images.py` | TC-024–TC-026 |
+| Site | `site/*`, `scripts/site-images.py` | TC-024–TC-026, TC-029 |
 
 ## 1. Install
 
@@ -138,13 +138,21 @@ and Claude Code (Anthropic).
 
 ## 9. Site (studio.helveticlabs.org)
 
-- [ ] **TC-024** Open the site on a desktop browser and click every nav link.
-  → Each jumps to its section below the sticky bar; the bar turns solid after scrolling. The
-  footer's Imprint and Privacy open the pages on helveticlabs.org.
-- [ ] **TC-025** Click Paper, then Graphite under the first screenshot.
-  → All four screenshots switch theme; the pressed button is red.
+- [ ] **TC-024** Open the site on a desktop browser and click every tab in the bar.
+  → Each jumps to its section below the sticky bar; the tab of the section in view looks open
+  (page colour, red line on top) and follows the scrolling. The footer's Imprint and Privacy open
+  the pages on helveticlabs.org.
+- [ ] **TC-025** Click Graphite in the bar (phone: under the first screenshot), then Paper.
+  → The whole page turns dark and every screenshot switches to the dark theme, and back; the
+  pressed button is filled; the red ridge in the hero stays visible in both.
 - [ ] **TC-026** Phone width 320 px (DevTools): open and close the menu, scroll the whole page.
-  → No sideways scrolling, no text cut off; the menu covers the page, ✕ and Esc close it.
+  → No sideways scrolling, no text cut off; the menu covers the page, ✕ and Esc close it; each
+  "Inside" item shows its own screenshot under its text.
+- [ ] **TC-029** Desktop width (1280 px or more): scroll slowly through "What's inside".
+  → The screenshot on the right stays in place and changes to match the text beside it (editor,
+  Quick Open, Markdown, Home); the current item's heading is darker than the others. With
+  "reduce motion" turned on in the system, it changes without fading and the ridge appears
+  without being drawn.
 
 ## Smoke test
 

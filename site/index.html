@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
       name="description"
       content="HelveticLabs Studio is a personal editor built on VSCodium: its own look, a live Markdown reader, a Home page and Claude Code built in. The code stays on the machine."
     />
-    <meta name="theme-color" content="#0c0d10" />
+    <meta name="theme-color" content="#ebe8e1" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -39,22 +39,27 @@
     <script type="module" src="/src/site.ts"></script>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
     <a class="skip" href="#main">Skip to content</a>
-    <nav class="top" id="topnav" aria-label="Main">
-      <div class="wrap navrow">
-        <a href="#top" class="wm"><img src="/icon.svg" alt="" width="28" height="28" /><span>HELVETICLABS <b>STUDIO</b></span></a>
-        <div class="navlinks">
-          <a href="#why">Why</a>
-          <a href="#inside">Inside</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#build">How it's built</a>
+
+    <!-- The bar is an editor tab strip: one tab per section, the current one is the open tab. -->
+    <header class="bar" id="topbar">
+      <div class="wrap bar-row">
+        <a href="#top" class="brand"><img src="/icon.svg" alt="" width="26" height="26" /><span>HelveticLabs Studio</span></a>
+        <nav class="tabs" aria-label="Sections">
+          <a href="#why" data-tab="why">Why</a>
+          <a href="#inside" data-tab="inside">Inside</a>
+          <a href="#privacy" data-tab="privacy">Privacy</a>
+          <a href="#build" data-tab="build">How it's built</a>
+        </nav>
+        <div class="theme theme-bar" role="group" aria-label="Theme of the page and the screenshots">
+          <button type="button" data-theme="light" aria-pressed="true">Paper</button>
+          <button type="button" data-theme="dark" aria-pressed="false">Graphite</button>
         </div>
         <button class="navtoggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobmenu" aria-label="Menu">
           <span></span><span></span>
         </button>
       </div>
-    </nav>
+    </header>
     <div class="mobmenu" id="mobmenu" data-mobmenu hidden>
       <button class="mm-x" type="button" data-menu-close aria-label="Close menu">✕</button>
       <a href="#why">Why</a>
@@ -64,183 +69,204 @@
     </div>
 
     <main id="main">
-      <a id="top"></a>
-      <section class="hero">
-        <div class="hero-glow" aria-hidden="true"></div>
-        <div class="wrap">
-          <div class="hero-top">
-            <span class="eyebrow">◦ A personal editor for Windows</span>
-            <span class="idx">EST. 2026 — studio.helveticlabs.org</span>
+      <section class="hero" id="top">
+        <div class="wrap hero-grid">
+          <h1 class="hero-h">My editor.<br />Nothing extra.</h1>
+          <p class="hero-sub">
+            VS Code felt too plain, Cursor sends code to the cloud, and none of the many other editors fit. So I built
+            my own: <strong>VSCodium with its own look, a Home page, a Markdown reader that updates live, and Claude Code
+            built in.</strong> The code stays on my machine.
+          </p>
+          <ul class="hero-facts" aria-label="In short">
+            <li>No telemetry</li>
+            <li>No Microsoft services</li>
+            <li>Claude Code is the only AI</li>
+          </ul>
+        </div>
+
+        <!-- The ridge from the icon, drawn out into a range; the editor stands in front of it. -->
+        <div class="land">
+          <div class="ridge" aria-hidden="true">
+            <svg viewBox="0 0 1440 200" preserveAspectRatio="xMidYMax slice" focusable="false">
+              <polygon
+                class="ridge-ground"
+                points="0,176 170,150 260,160 390,106 440,118 530,66 585,82 670,126 750,114 830,146 878,134 955,92 1005,49 1040,20 1077,23 1123,62 1170,75 1207,92 1300,140 1370,132 1440,158 1440,200 0,200"
+              />
+              <polyline
+                class="ridge-crest"
+                pathLength="1"
+                points="0,176 170,150 260,160 390,106 440,118 530,66 585,82 670,126 750,114 830,146 878,134 955,92 1005,49 1040,20 1077,23 1123,62 1170,75 1207,92 1300,140 1370,132 1440,158"
+              />
+            </svg>
           </div>
-          <h1 class="disp hero-h1">MY EDITOR.<br />NOTHING <span class="outl">EXTRA</span>.</h1>
-          <div class="hero-row">
-            <p class="hero-sub">
-              VS Code felt too plain, Cursor sends code to the cloud, and none of the many other editors fit. So I built
-              my own: <strong>VSCodium with its own look, a Home page, a Markdown reader that updates live, and Claude
-              Code built in.</strong> <span class="red-t">The code stays on my machine.</span>
-            </p>
-            <ul class="hero-trust mono" aria-label="In short">
-              <li>▪ no telemetry</li>
-              <li>▪ no Microsoft services</li>
-              <li>▪ Claude Code is the only AI</li>
-            </ul>
-          </div>
-          <figure class="shot shot-hero" data-shot="home">
-            <img
-              src="/shots/home-dark-1200.webp"
-              srcset="/shots/home-dark-1200.webp 1200w, /shots/home-dark-2400.webp 2400w"
-              sizes="(max-width: 1320px) 100vw, 1200px"
-              width="2400"
-              height="1500"
-              alt="HelveticLabs Studio with the Home page open: a search bar, four quick actions, project cards, notes, and Claude Code in the right side bar."
-              fetchpriority="high"
-            />
-          </figure>
-          <div class="theme-switch mono" role="group" aria-label="Screenshot theme">
-            <span>THEME</span>
-            <button type="button" data-theme="dark" aria-pressed="true">Graphite</button>
-            <button type="button" data-theme="light" aria-pressed="false">Paper</button>
+
+          <div class="wrap hero-shot">
+            <figure class="shot" data-shot="home">
+              <img
+                src="/shots/home-light-1200.webp"
+                srcset="/shots/home-light-1200.webp 1200w, /shots/home-light-2400.webp 2400w"
+                sizes="(max-width: 1320px) 100vw, 1200px"
+                width="2400"
+                height="1500"
+                alt="HelveticLabs Studio with the Home page open: a search bar, four quick actions, project cards, notes, and Claude Code in the right side bar."
+                fetchpriority="high"
+              />
+            </figure>
+            <div class="theme theme-hero" role="group" aria-label="Theme of the page and the screenshots">
+              <button type="button" data-theme="light" aria-pressed="true">Paper</button>
+              <button type="button" data-theme="dark" aria-pressed="false">Graphite</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="marq" aria-hidden="true">
-        <div class="marq-t">
-          <span>LOCAL FIRST <b class="star">✦</b> CLAUDE CODE BUILT IN <b class="star">✦</b> LIVE MARKDOWN <b class="star">✦</b> NO TELEMETRY <b class="star">✦</b> OPEN VSX <b class="star">✦</b> GRAPHITE + PAPER <b class="star">✦</b></span>
-          <span>LOCAL FIRST <b class="star">✦</b> CLAUDE CODE BUILT IN <b class="star">✦</b> LIVE MARKDOWN <b class="star">✦</b> NO TELEMETRY <b class="star">✦</b> OPEN VSX <b class="star">✦</b> GRAPHITE + PAPER <b class="star">✦</b></span>
-          <span>LOCAL FIRST <b class="star">✦</b> CLAUDE CODE BUILT IN <b class="star">✦</b> LIVE MARKDOWN <b class="star">✦</b> NO TELEMETRY <b class="star">✦</b> OPEN VSX <b class="star">✦</b> GRAPHITE + PAPER <b class="star">✦</b></span>
-          <span>LOCAL FIRST <b class="star">✦</b> CLAUDE CODE BUILT IN <b class="star">✦</b> LIVE MARKDOWN <b class="star">✦</b> NO TELEMETRY <b class="star">✦</b> OPEN VSX <b class="star">✦</b> GRAPHITE + PAPER <b class="star">✦</b></span>
-        </div>
-      </div>
-
-      <section id="why" class="why">
-        <div class="wrap">
-          <div class="sec-lead">
-            <span class="idx">(01)</span>
-            <h2 class="disp sec-h2">MANY EDITORS.<br />NONE FIT.</h2>
+      <section id="why" class="sec">
+        <div class="wrap split">
+          <header class="sec-head">
+            <h2>Many editors.<br />None fit.</h2>
             <p class="sec-note">What I wanted is small: Claude close at hand, files found in a keystroke, notes that read well. Nothing did exactly that.</p>
+          </header>
+          <div class="why">
+            <article class="why-row">
+              <p class="why-name">VS Code</p>
+              <div>
+                <h3>A great base, but plain.</h3>
+                <p>Everything is possible, little is set up. Every machine starts with an hour of settings, themes and extensions, and it still looks like everyone else's.</p>
+              </div>
+            </article>
+            <article class="why-row">
+              <p class="why-name">Cursor</p>
+              <div>
+                <h3>The right idea, in the cloud.</h3>
+                <p>AI inside the editor is the way to work. But Cursor's AI features run your code through Cursor's servers, even with your own API key. I wanted to choose what leaves my machine.</p>
+              </div>
+            </article>
+            <article class="why-row">
+              <p class="why-name">The rest</p>
+              <div>
+                <h3>Good at something. Not at my day.</h3>
+                <p>I tried many editors and IDEs. Each one is strong somewhere; none matched the mix of Python, web, Docker, SQL and Markdown notes I work with every day.</p>
+              </div>
+            </article>
+            <p class="why-end">So I built the one I wanted.</p>
           </div>
-          <div class="why-grid">
-            <article class="why-card">
-              <span class="why-k mono">VS CODE</span>
-              <h3>A great base, but plain.</h3>
-              <p>Everything is possible, little is set up. Every machine starts with an hour of settings, themes and extensions, and it still looks like everyone else's.</p>
-            </article>
-            <article class="why-card">
-              <span class="why-k mono">CURSOR</span>
-              <h3>The right idea, in the cloud.</h3>
-              <p>AI inside the editor is the way to work. But Cursor's AI features run your code through Cursor's servers, even with your own API key. I wanted to choose what leaves my machine.</p>
-            </article>
-            <article class="why-card">
-              <span class="why-k mono">THE REST</span>
-              <h3>Good at something. Not at my day.</h3>
-              <p>I tried many editors and IDEs. Each one is strong somewhere; none matched the mix of Python, web, Docker, SQL and Markdown notes I work with every day.</p>
-            </article>
-          </div>
-          <p class="why-end disp">SO I BUILT <span class="red-t">THE ONE I WANTED.</span></p>
         </div>
       </section>
 
-      <section id="inside" class="inside">
+      <!-- Inside: on wide screens the picture stays put and changes with the text beside it. -->
+      <section id="inside" class="sec inside">
         <div class="wrap">
-          <div class="sec-lead">
-            <span class="idx">(02)</span>
-            <h2 class="disp sec-h2">WHAT'S<br />INSIDE.</h2>
+          <header class="sec-head sec-head-top">
+            <h2>What's inside.</h2>
             <p class="sec-note">Four things I use every hour, done well. The rest is the VS Code you know.</p>
-          </div>
-
-          <div class="feat">
-            <div class="feat-text">
-              <span class="feat-n mono">A</span>
-              <h3 class="disp feat-h">Claude Code, always on the right.</h3>
-              <p>Claude Code installs on first start and lives in the right side bar, next to the code it works on. <span class="kbd">Ctrl</span> <span class="kbd">Esc</span> jumps there. No other assistant, no chat panel, no Copilot.</p>
+          </header>
+          <div class="tour">
+            <div class="tour-steps">
+              <article class="tour-step" data-step="editor">
+                <h3>Claude Code, always on the right.</h3>
+                <p>Claude Code installs on first start and lives in the right side bar, next to the code it works on. <kbd>Ctrl</kbd> <kbd>Esc</kbd> jumps there. No other assistant, no chat panel, no Copilot.</p>
+                <figure class="shot tour-inline" data-shot="editor">
+                  <img src="/shots/editor-light-1200.webp" srcset="/shots/editor-light-1200.webp 1200w, /shots/editor-light-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
+                </figure>
+              </article>
+              <article class="tour-step" data-step="quickopen">
+                <h3>Find and open, fast.</h3>
+                <p>A Home page with search, your projects with their branches, recent folders and the notes of the open folder. <kbd>Ctrl</kbd> <kbd>P</kbd> from anywhere finds any file by a few letters.</p>
+                <figure class="shot tour-inline" data-shot="quickopen">
+                  <img src="/shots/quickopen-light-1200.webp" srcset="/shots/quickopen-light-1200.webp 1200w, /shots/quickopen-light-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
+                </figure>
+              </article>
+              <article class="tour-step" data-step="markdown">
+                <h3>Markdown that reads like a page.</h3>
+                <p>Markdown files open rendered: a calm reading column, tables, checkboxes and Mermaid diagrams. When Claude or anything else changes the file, the page updates on its own. One click switches to editing.</p>
+                <figure class="shot tour-inline" data-shot="markdown">
+                  <img src="/shots/markdown-light-1200.webp" srcset="/shots/markdown-light-1200.webp 1200w, /shots/markdown-light-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
+                </figure>
+              </article>
+              <article class="tour-step" data-step="home">
+                <h3>Set up on first start.</h3>
+                <p>Its own icon and two themes, Graphite and Paper. Rounded panels, Inter and JetBrains Mono. The extensions I need install by themselves, once; one I remove stays removed.</p>
+                <ul class="ext" aria-label="Extensions installed on first start">
+                  <li><span class="ext-k">AI</span><span class="ext-v"><span>Claude Code</span></span></li>
+                  <li><span class="ext-k">Python</span><span class="ext-v"><span>Python</span><span>debugger</span><span>basedpyright</span><span>Ruff</span></span></li>
+                  <li><span class="ext-k">Web</span><span class="ext-v"><span>Vue</span><span>ESLint</span><span>Tailwind CSS</span></span></li>
+                  <li><span class="ext-k">Docker + SQL</span><span class="ext-v"><span>Docker DX</span><span>Container Tools</span><span>SQLTools + PostgreSQL</span></span></li>
+                  <li><span class="ext-k">Git</span><span class="ext-v"><span>GitLens</span><span>Git History</span></span></li>
+                  <li><span class="ext-k">Notes</span><span class="ext-v"><span>markdownlint</span><span>Symbols icons</span></span></li>
+                </ul>
+              </article>
             </div>
-            <figure class="shot" data-shot="editor">
-              <img src="/shots/editor-dark-1200.webp" srcset="/shots/editor-dark-1200.webp 1200w, /shots/editor-dark-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 760px" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
-            </figure>
-          </div>
-
-          <div class="feat feat-flip">
-            <div class="feat-text">
-              <span class="feat-n mono">B</span>
-              <h3 class="disp feat-h">Find and open, fast.</h3>
-              <p>A Home page with search, your projects with their branches, recent folders and the notes of the open folder. <span class="kbd">Ctrl</span> <span class="kbd">P</span> from anywhere finds any file by a few letters.</p>
+            <div class="tour-stage">
+              <figure class="shot" data-shot="editor" data-stage="editor" data-active>
+                <img src="/shots/editor-light-1200.webp" srcset="/shots/editor-light-1200.webp 1200w, /shots/editor-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
+              </figure>
+              <figure class="shot" data-shot="quickopen" data-stage="quickopen">
+                <img src="/shots/quickopen-light-1200.webp" srcset="/shots/quickopen-light-1200.webp 1200w, /shots/quickopen-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
+              </figure>
+              <figure class="shot" data-shot="markdown" data-stage="markdown">
+                <img src="/shots/markdown-light-1200.webp" srcset="/shots/markdown-light-1200.webp 1200w, /shots/markdown-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
+              </figure>
+              <figure class="shot" data-shot="home" data-stage="home">
+                <img src="/shots/home-light-1200.webp" srcset="/shots/home-light-1200.webp 1200w, /shots/home-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="The Home page that Studio opens with after the first start." />
+              </figure>
             </div>
-            <figure class="shot" data-shot="quickopen">
-              <img src="/shots/quickopen-dark-1200.webp" srcset="/shots/quickopen-dark-1200.webp 1200w, /shots/quickopen-dark-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 760px" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
-            </figure>
-          </div>
-
-          <div class="feat">
-            <div class="feat-text">
-              <span class="feat-n mono">C</span>
-              <h3 class="disp feat-h">Markdown that reads like a page.</h3>
-              <p>Markdown files open rendered: a calm reading column, tables, checkboxes and Mermaid diagrams. When Claude or anything else changes the file, the page updates on its own. One click switches to editing.</p>
-            </div>
-            <figure class="shot" data-shot="markdown">
-              <img src="/shots/markdown-dark-1200.webp" srcset="/shots/markdown-dark-1200.webp 1200w, /shots/markdown-dark-2400.webp 2400w" sizes="(max-width: 960px) 100vw, 760px" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
-            </figure>
-          </div>
-
-          <div class="feat feat-flip feat-list">
-            <div class="feat-text">
-              <span class="feat-n mono">D</span>
-              <h3 class="disp feat-h">Set up on first start.</h3>
-              <p>Its own icon and two themes, Graphite and Paper. Rounded panels, Inter and JetBrains Mono. The extensions I need install by themselves, once; one I remove stays removed.</p>
-            </div>
-            <ul class="ext mono" aria-label="Extensions installed on first start">
-              <li><b>AI</b> Claude Code</li>
-              <li><b>Python</b> Python · debugger · basedpyright · Ruff</li>
-              <li><b>Web</b> Vue · ESLint · Tailwind CSS</li>
-              <li><b>Docker + SQL</b> Docker DX · Container Tools · SQLTools + PostgreSQL</li>
-              <li><b>Git</b> GitLens · Git History</li>
-              <li><b>Notes</b> markdownlint · Symbols icons</li>
-            </ul>
           </div>
         </div>
       </section>
 
-      <section id="privacy" class="priv">
-        <div class="wrap">
-          <div class="sec-lead">
-            <span class="idx">(03)</span>
-            <h2 class="disp sec-h2">WHAT LEAVES<br />THE MACHINE.</h2>
+      <section id="privacy" class="sec privacy">
+        <div class="wrap split">
+          <header class="sec-head">
+            <h2>What leaves the machine.</h2>
             <p class="sec-note">Short and honest.</p>
-          </div>
-          <div class="priv-grid">
-            <div class="priv-item">
-              <span class="priv-mark ok" aria-hidden="true">○</span>
-              <div><h3>No telemetry</h3><p>VSCodium ships without Microsoft's telemetry; Studio also turns off experiments, update checks and the telemetry of the extensions that have a switch.</p></div>
-            </div>
-            <div class="priv-item">
-              <span class="priv-mark ok" aria-hidden="true">○</span>
-              <div><h3>No Microsoft services</h3><p>No Marketplace, no Copilot, no settings sync. Extensions come from Open VSX, the open registry.</p></div>
-            </div>
-            <div class="priv-item">
-              <span class="priv-mark ok" aria-hidden="true">○</span>
-              <div><h3>No account</h3><p>Studio has no sign-in and no server of its own. Settings and projects stay in your user folder.</p></div>
-            </div>
-            <div class="priv-item priv-warn">
-              <span class="priv-mark" aria-hidden="true">●</span>
-              <div><h3>Claude Code is the exception</h3><p>What you ask Claude, and the files it reads to answer, go to Anthropic under Anthropic's terms. That is the one thing I chose to send.</p></div>
+          </header>
+          <div class="ledger">
+            <ul class="ledger-stay">
+              <li>
+                <h3>No telemetry</h3>
+                <p>VSCodium ships without Microsoft's telemetry; Studio also turns off experiments, update checks and the telemetry of the extensions that have a switch.</p>
+              </li>
+              <li>
+                <h3>No Microsoft services</h3>
+                <p>No Marketplace, no Copilot, no settings sync. Extensions come from Open VSX, the open registry.</p>
+              </li>
+              <li>
+                <h3>No account</h3>
+                <p>Studio has no sign-in and no server of its own. Settings and projects stay in your user folder.</p>
+              </li>
+            </ul>
+            <div class="ledger-out">
+              <h3>Claude Code is the exception</h3>
+              <p>What you ask Claude, and the files it reads to answer, go to Anthropic under Anthropic's terms. That is the one thing I chose to send.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="build" class="buildsec">
+      <section id="build" class="sec">
         <div class="wrap">
-          <div class="sec-lead">
-            <span class="idx">(04)</span>
-            <h2 class="disp sec-h2">HOW IT'S<br />BUILT.</h2>
+          <header class="sec-head sec-head-top">
+            <h2>How it's built.</h2>
             <p class="sec-note">No fork to maintain. Updates are one command.</p>
-          </div>
-          <ol class="steps">
-            <li><span class="step-n mono">01</span><div><h3>Take the official VSCodium release</h3><p>Pinned by version and checksum. VSCodium is VS Code's open-source code, built without Microsoft's branding and telemetry.</p></div></li>
-            <li><span class="step-n mono">02</span><div><h3>Lay Studio over it</h3><p>A build script sets the name and icon, adds the themes, fonts and layout, and drops in a small built-in extension for Home, the Markdown reader and first-run setup.</p></div></li>
-            <li><span class="step-n mono">03</span><div><h3>Wrap it in an installer</h3><p>Per-user install, no admin rights, "Open with" in Explorer and a <code>studio</code> command for the terminal.</p></div></li>
+          </header>
+          <ol class="pipe">
+            <li>
+              <span class="pipe-n" aria-hidden="true">1</span>
+              <h3>Take the official VSCodium release</h3>
+              <p>Pinned by version and checksum. VSCodium is VS Code's open-source code, built without Microsoft's branding and telemetry.</p>
+            </li>
+            <li>
+              <span class="pipe-n" aria-hidden="true">2</span>
+              <h3>Lay Studio over it</h3>
+              <p>A build script sets the name and icon, adds the themes, fonts and layout, and drops in a small built-in extension for Home, the Markdown reader and first-run setup.</p>
+            </li>
+            <li>
+              <span class="pipe-n" aria-hidden="true">3</span>
+              <h3>Wrap it in an installer</h3>
+              <p>Per-user install, no admin rights, "Open with" in Explorer and a <code>studio</code> command for the terminal.</p>
+            </li>
           </ol>
-          <p class="build-note mono">▸ A personal project. There is no public download.</p>
+          <p class="build-note">A personal project. There is no public download.</p>
         </div>
       </section>
     </main>
@@ -248,20 +274,20 @@
     <footer class="foot">
       <div class="wrap">
         <div class="foot-top">
-          <a href="#top" class="wm wm-big"><img src="/icon.svg" alt="" width="40" height="40" /><span>HELVETICLABS <b>STUDIO</b></span></a>
+          <a href="#top" class="brand brand-big"><img src="/icon.svg" alt="" width="40" height="40" /><span>HelveticLabs Studio</span></a>
           <p class="foot-tag">My editor. Nothing extra. Built on VSCodium, with Claude Code.</p>
         </div>
         <p class="foot-legal">
           Based on VSCodium / Code - OSS (MIT). Not affiliated with or endorsed by Microsoft or Anthropic.
           Visual Studio Code is a trademark of Microsoft. Claude is a trademark of Anthropic.
         </p>
-        <div class="foot-imprint mono">
-          <span class="fi-h">IMPRINT</span>
-          <span><b>Marvin Krieg</b> — HelveticLabs (sole proprietorship)</span>
+        <div class="foot-imprint">
+          <span class="fi-h">Imprint</span>
+          <span><b>Marvin Krieg</b>, HelveticLabs (sole proprietorship)</span>
           <span>c/o SwissMailBox 170, 12 Rue Le Corbusier, 1208 Genève, Switzerland</span>
           <span><a href="https://www.helveticlabs.org/imprint" rel="noopener">Full imprint / Impressum</a></span>
         </div>
-        <div class="foot-bottom mono">
+        <div class="foot-bottom">
           <span>© 2026 <a href="https://www.helveticlabs.org/" rel="noopener">HelveticLabs</a></span>
           <span class="foot-links"><a href="https://www.helveticlabs.org/imprint" rel="noopener">Imprint</a><a href="https://www.helveticlabs.org/privacy" rel="noopener">Privacy</a><a href="https://www.helveticlabs.org/" rel="noopener">helveticlabs.org</a></span>
         </div>
