@@ -1,0 +1,8 @@
+node_modules/
+.cache/
+build/
+dist/
+site/dist/
+*.log
+extensions/helveticlabs-studio-core/media/fonts/
+site/shots-src/
