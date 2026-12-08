@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,7 @@
       name="description"
       content="HelveticLabs Studio is a personal editor built on VSCodium: its own look, a live Markdown reader, a Home page and Claude Code built in. The code stays on the machine."
     />
-    <meta name="theme-color" content="#ebe8e1" />
+    <meta name="theme-color" content="#0c0d10" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -52,8 +52,8 @@
           <a href="#build" data-tab="build">How it's built</a>
         </nav>
         <div class="theme theme-bar" role="group" aria-label="Theme of the page and the screenshots">
-          <button type="button" data-theme="light" aria-pressed="true">Paper</button>
-          <button type="button" data-theme="dark" aria-pressed="false">Graphite</button>
+          <button type="button" data-theme="dark" aria-pressed="true">Graphite</button>
+          <button type="button" data-theme="light" aria-pressed="false">Paper</button>
         </div>
         <button class="navtoggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobmenu" aria-label="Menu">
           <span></span><span></span>
@@ -71,7 +71,7 @@
     <main id="main">
       <section class="hero" id="top">
         <div class="wrap hero-grid">
-          <h1 class="hero-h">My editor.<br />Nothing extra.</h1>
+          <h1 class="hero-h">My editor.<br /><span class="hero-red">Nothing <span class="nowrap">extra.<span class="caret" aria-hidden="true"></span></span></span></h1>
           <p class="hero-sub">
             VS Code felt too plain, Cursor sends code to the cloud, and none of the many other editors fit. So I built
             my own: <strong>VSCodium with its own look, a Home page, a Markdown reader that updates live, and Claude Code
@@ -103,8 +103,8 @@
           <div class="wrap hero-shot">
             <figure class="shot" data-shot="home">
               <img
-                src="/shots/home-light-1200.webp"
-                srcset="/shots/home-light-1200.webp 1200w, /shots/home-light-2400.webp 2400w"
+                src="/shots/home-dark-1200.webp"
+                srcset="/shots/home-dark-1200.webp 1200w, /shots/home-dark-2400.webp 2400w"
                 sizes="(max-width: 1320px) 100vw, 1200px"
                 width="2400"
                 height="1500"
@@ -113,8 +113,8 @@
               />
             </figure>
             <div class="theme theme-hero" role="group" aria-label="Theme of the page and the screenshots">
-              <button type="button" data-theme="light" aria-pressed="true">Paper</button>
-              <button type="button" data-theme="dark" aria-pressed="false">Graphite</button>
+              <button type="button" data-theme="dark" aria-pressed="true">Graphite</button>
+              <button type="button" data-theme="light" aria-pressed="false">Paper</button>
             </div>
           </div>
         </div>
@@ -166,21 +166,21 @@
                 <h3>Claude Code, always on the right.</h3>
                 <p>Claude Code installs on first start and lives in the right side bar, next to the code it works on. <kbd>Ctrl</kbd> <kbd>Esc</kbd> jumps there. No other assistant, no chat panel, no Copilot.</p>
                 <figure class="shot tour-inline" data-shot="editor">
-                  <img src="/shots/editor-light-1200.webp" srcset="/shots/editor-light-1200.webp 1200w, /shots/editor-light-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
+                  <img src="/shots/editor-dark-1200.webp" srcset="/shots/editor-dark-1200.webp 1200w, /shots/editor-dark-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
                 </figure>
               </article>
               <article class="tour-step" data-step="quickopen">
                 <h3>Find and open, fast.</h3>
                 <p>A Home page with search, your projects with their branches, recent folders and the notes of the open folder. <kbd>Ctrl</kbd> <kbd>P</kbd> from anywhere finds any file by a few letters.</p>
                 <figure class="shot tour-inline" data-shot="quickopen">
-                  <img src="/shots/quickopen-light-1200.webp" srcset="/shots/quickopen-light-1200.webp 1200w, /shots/quickopen-light-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
+                  <img src="/shots/quickopen-dark-1200.webp" srcset="/shots/quickopen-dark-1200.webp 1200w, /shots/quickopen-dark-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
                 </figure>
               </article>
               <article class="tour-step" data-step="markdown">
                 <h3>Markdown that reads like a page.</h3>
                 <p>Markdown files open rendered: a calm reading column, tables, checkboxes and Mermaid diagrams. When Claude or anything else changes the file, the page updates on its own. One click switches to editing.</p>
                 <figure class="shot tour-inline" data-shot="markdown">
-                  <img src="/shots/markdown-light-1200.webp" srcset="/shots/markdown-light-1200.webp 1200w, /shots/markdown-light-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
+                  <img src="/shots/markdown-dark-1200.webp" srcset="/shots/markdown-dark-1200.webp 1200w, /shots/markdown-dark-2400.webp 2400w" sizes="100vw" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
                 </figure>
               </article>
               <article class="tour-step" data-step="home">
@@ -198,16 +198,16 @@
             </div>
             <div class="tour-stage">
               <figure class="shot" data-shot="editor" data-stage="editor" data-active>
-                <img src="/shots/editor-light-1200.webp" srcset="/shots/editor-light-1200.webp 1200w, /shots/editor-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
+                <img src="/shots/editor-dark-1200.webp" srcset="/shots/editor-dark-1200.webp 1200w, /shots/editor-dark-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="A Python file open in the editor with Claude Code in the right side bar." />
               </figure>
               <figure class="shot" data-shot="quickopen" data-stage="quickopen">
-                <img src="/shots/quickopen-light-1200.webp" srcset="/shots/quickopen-light-1200.webp 1200w, /shots/quickopen-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
+                <img src="/shots/quickopen-dark-1200.webp" srcset="/shots/quickopen-dark-1200.webp 1200w, /shots/quickopen-dark-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="Quick Open over the editor, listing files that match the letters typed." />
               </figure>
               <figure class="shot" data-shot="markdown" data-stage="markdown">
-                <img src="/shots/markdown-light-1200.webp" srcset="/shots/markdown-light-1200.webp 1200w, /shots/markdown-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
+                <img src="/shots/markdown-dark-1200.webp" srcset="/shots/markdown-dark-1200.webp 1200w, /shots/markdown-dark-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="A README rendered in the Markdown reader with a diagram, a table, a quote and a checklist." />
               </figure>
               <figure class="shot" data-shot="home" data-stage="home">
-                <img src="/shots/home-light-1200.webp" srcset="/shots/home-light-1200.webp 1200w, /shots/home-light-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="The Home page that Studio opens with after the first start." />
+                <img src="/shots/home-dark-1200.webp" srcset="/shots/home-dark-1200.webp 1200w, /shots/home-dark-2400.webp 2400w" sizes="(max-width: 1320px) 60vw, 760px" width="2400" height="1500" loading="lazy" alt="The Home page that Studio opens with after the first start." />
               </figure>
             </div>
           </div>

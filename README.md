@@ -73,10 +73,11 @@ does not ask.
 `helveticlabs-studio-site` (team helveticlabs). The project is **not linked to Git** on purpose; a
 Git build would deploy an empty site.
 
-The site has its own look on purpose, not the one of the other HelveticLabs sites (Codescry and
-friends use dark pages with big all-caps type). It wears Studio's Paper theme, a Graphite switch
-recolours the whole page and the screenshots, the bar is an editor tab strip, the red ridge comes
-from the icon, and the type is Inter in sentence case. Keep it that way when sections change.
+The site has its own look on purpose, not the one of the other HelveticLabs sites (Codescry has
+big all-caps type, grain and a marquee). It wears Studio's Graphite theme, a Paper switch
+recolours the whole page and the screenshots, the title ends in red with an editor caret, the bar
+is an editor tab strip, the red ridge comes from the icon, and the type is Inter in sentence case.
+Keep it that way when sections change.
 
 Deploy by hand:
 

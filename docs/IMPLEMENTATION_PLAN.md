@@ -381,8 +381,9 @@ plus the sha256 of the new zip (from the `.sha256` asset).
 ## Phase 6 — site studio.helveticlabs.org (~2 h)
 
 > **Changed 2026-12-08:** the owner did not want two sites that look alike, so the site now has
-> its own look (Paper by default, a Graphite switch for the whole page, tab-strip bar, the icon's
-> ridge); see README "Site". The Codescry layout below is how version 0.1.0 of the site started.
+> its own look (Graphite by default with a Paper switch for the whole page, tab-strip bar, the
+> icon's ridge, a red title with a caret); see README "Site". The Codescry layout below is how
+> version 0.1.0 of the site started.
 
 **Design:** follow the Codescry landing page (`codescry/frontend/landing.html`,
 `src/landing/landing.css` with 567 lines, `landing.ts`; Vite site config `vite.site.config.ts`).
