@@ -42,7 +42,7 @@ and Claude Code (Anthropic).
 | Markdown reader | `src/markdown.js`, `src/taskLists.js`, `media/markdown.css` | TC-014–TC-017 |
 | Privacy | `branding/product.json`, defaults | TC-018 |
 | Settings import | `scripts/import-vscode-settings.mjs` | TC-023 |
-| Site | `site/*`, `scripts/site-images.py` | TC-024–TC-026, TC-029 |
+| Site | `site/*`, `scripts/site-images.py` | TC-024–TC-026, TC-029, TC-030 |
 
 ## 1. Install
 
@@ -142,9 +142,11 @@ and Claude Code (Anthropic).
   → Each jumps to its section below the sticky bar; the tab of the section in view looks open
   (page colour, red line on top) and follows the scrolling. The footer's Imprint and Privacy open
   the pages on helveticlabs.org.
-- [ ] **TC-025** Click Graphite in the bar (phone: under the first screenshot), then Paper.
-  → The whole page turns dark and every screenshot switches to the dark theme, and back; the
-  pressed button is filled; the red ridge in the hero stays visible in both.
+- [ ] **TC-025** Open the site, then click Paper in the bar (phone: under the first screenshot),
+  then Graphite.
+  → The page opens dark (Graphite). Paper turns the whole page and every screenshot light, and
+  Graphite back; the pressed button is filled; the red ridge stays visible in both. Clicking
+  anywhere else on the page does not change the theme.
 - [ ] **TC-026** Phone width 320 px (DevTools): open and close the menu, scroll the whole page.
   → No sideways scrolling, no text cut off; the menu covers the page, ✕ and Esc close it; each
   "Inside" item shows its own screenshot under its text.
@@ -153,6 +155,10 @@ and Claude Code (Anthropic).
   Quick Open, Markdown, Home); the current item's heading is darker than the others. With
   "reduce motion" turned on in the system, it changes without fading and the ridge appears
   without being drawn.
+- [ ] **TC-030** Open the site at 1440 px, then at 320, 340 and 360 px (DevTools).
+  → "Nothing extra." is red and a red caret follows the full stop on the same line at every
+  width; the caret blinks a few times after loading, then stays. With "reduce motion" turned on
+  in the system it does not blink.
 
 ## Smoke test
 

@@ -35,7 +35,8 @@ window.matchMedia("(min-width: 921px)").addEventListener("change", (e) => {
 type Theme = "light" | "dark";
 const BAR_COLOUR: Record<Theme, string> = { light: "#ebe8e1", dark: "#0c0d10" };
 const shots = document.querySelectorAll<HTMLElement>("[data-shot]");
-const themeButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme]");
+// Only the buttons: <html> carries data-theme too.
+const themeButtons = document.querySelectorAll<HTMLButtonElement>("button[data-theme]");
 function setTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", BAR_COLOUR[theme]);
