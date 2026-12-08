@@ -1,0 +1,21 @@
+{
+  "$comment": "Installed from Open VSX on first start. Each id is tried once; an extension the user removes is never pushed back. Publishers here must also be in branding/product.json trustedExtensionPublishers. Claude Code is installed, never bundled.",
+  "extensions": [
+    { "id": "anthropic.claude-code", "name": "Claude Code", "group": "core" },
+    { "id": "miguelsolorio.symbols", "name": "Symbols icon theme", "group": "core" },
+    { "id": "davidanson.vscode-markdownlint", "name": "markdownlint", "group": "core" },
+    { "id": "ms-python.python", "name": "Python", "group": "python" },
+    { "id": "ms-python.debugpy", "name": "Python Debugger", "group": "python" },
+    { "id": "detachhead.basedpyright", "name": "basedpyright", "group": "python" },
+    { "id": "charliermarsh.ruff", "name": "Ruff", "group": "python" },
+    { "id": "vue.volar", "name": "Vue (Official)", "group": "web" },
+    { "id": "dbaeumer.vscode-eslint", "name": "ESLint", "group": "web" },
+    { "id": "bradlc.vscode-tailwindcss", "name": "Tailwind CSS IntelliSense", "group": "web" },
+    { "id": "docker.docker", "name": "Docker DX", "group": "docker-sql" },
+    { "id": "ms-azuretools.vscode-containers", "name": "Container Tools", "group": "docker-sql" },
+    { "id": "mtxr.sqltools", "name": "SQLTools", "group": "docker-sql" },
+    { "id": "mtxr.sqltools-driver-pg", "name": "SQLTools PostgreSQL driver", "group": "docker-sql" },
+    { "id": "eamodio.gitlens", "name": "GitLens", "group": "git" },
+    { "id": "donjayamanne.githistory", "name": "Git History", "group": "git" }
+  ]
+}

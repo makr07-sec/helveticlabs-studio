@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="HelveticLabs Studio">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e1f25"/>
+      <stop offset="1" stop-color="#0d0e11"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.34" r="0.32">
+      <stop offset="0" stop-color="#e5484d" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#e5484d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#bg)" stroke="#34363e" stroke-width="6"/>
+  <rect x="64" y="64" width="896" height="896" rx="220" fill="url(#glow)"/>
+  <polyline points="176,770 318,600 410,470 470,340 512,252 556,262 612,380 668,420 712,470 848,770" fill="none" stroke="#e5484d" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="408" y="537" width="184" height="46" fill="#f4f4f6"/>
+  <rect x="477" y="468" width="46" height="184" fill="#f4f4f6"/>
+</svg>

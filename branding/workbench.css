@@ -1,0 +1,259 @@
+/* ==========================================================================================
+   HelveticLabs Studio: workbench look. Appended to workbench.desktop.main.css by build.mjs.
+   Keep selectors few and broad; upstream DOM changes break narrow ones. Colors come from the
+   theme (--vscode-*); only geometry lives here.
+   ========================================================================================== */
+
+.monaco-workbench {
+  --hls-frame: var(--vscode-titleBar-activeBackground);
+  --hls-gap: 4px; /* half the gap between two cards */
+  --hls-radius: 12px;
+  --hls-ui: "Inter Variable", "Segoe WPC", "Segoe UI", system-ui, sans-serif;
+  --hls-shadow: 0 18px 48px -12px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.monaco-workbench.vs {
+  --hls-shadow: 0 18px 48px -14px rgba(20, 20, 30, 0.22), 0 2px 8px rgba(20, 20, 30, 0.08);
+}
+
+/* ---------------------------------------------------------------- UI font */
+
+.monaco-workbench,
+.monaco-workbench.windows,
+.monaco-workbench .monaco-hover,
+.monaco-workbench .quick-input-widget,
+.context-view .monaco-menu {
+  font-family: var(--hls-ui);
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* ---------------------------------------------------------------- cards
+   Each main part becomes a rounded card on the frame color. A pseudo element paints the gap
+   and the corners over the part's edge, so layout and sashes stay untouched, and fixed
+   overflow widgets (hover, suggest) are never clipped. */
+
+.monaco-workbench .part.editor,
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.auxiliarybar,
+.monaco-workbench .part.panel {
+  position: relative;
+}
+
+.monaco-workbench .part.editor::after,
+.monaco-workbench .part.sidebar::after,
+.monaco-workbench .part.auxiliarybar::after,
+.monaco-workbench .part.panel::after {
+  content: "";
+  position: absolute;
+  inset: var(--hls-gap);
+  border-radius: var(--hls-radius);
+  box-shadow:
+    0 0 0 1px var(--vscode-widget-border, transparent),
+    0 0 0 calc(var(--hls-gap) + var(--hls-radius)) var(--hls-frame);
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Title rows keep their width (the composite bars measure it); only push them below the ring. */
+.monaco-workbench .part.sidebar > .title,
+.monaco-workbench .part.auxiliarybar > .title,
+.monaco-workbench .part.panel > .title {
+  margin-top: 2px;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title {
+  margin-top: 2px;
+}
+
+/* No hard borders between parts: the gap separates them. */
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.auxiliarybar,
+.monaco-workbench .part.panel,
+.monaco-workbench .part.editor {
+  border-color: transparent !important;
+}
+
+.monaco-workbench .part.titlebar,
+.monaco-workbench .part.statusbar {
+  border-color: transparent !important;
+}
+
+/* ---------------------------------------------------------------- tabs as pills */
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container {
+  gap: 2px;
+  padding: 5px 4px 3px;
+  box-sizing: border-box;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab {
+  border-radius: 8px;
+  height: calc(100% - 2px) !important;
+  border: 0 !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab::after,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-border-top-container,
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab > .tab-border-bottom-container {
+  display: none !important;
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active {
+  box-shadow: inset 0 0 0 1px var(--vscode-widget-border, transparent);
+}
+
+.monaco-workbench .part.editor > .content .editor-group-container > .title .tabs-container > .tab.active .label-name {
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- title bar */
+
+.monaco-workbench .part.titlebar .command-center .agent-status-command-center,
+.monaco-workbench .part.titlebar .command-center .action-item.command-center-center {
+  border-radius: 9px !important;
+}
+
+.monaco-workbench .part.titlebar .command-center .action-item.command-center-center {
+  min-width: 260px;
+  height: 26px !important;
+  border: 1px solid var(--vscode-commandCenter-border) !important;
+}
+
+/* ---------------------------------------------------------------- floating widgets */
+
+.monaco-workbench .quick-input-widget {
+  border-radius: 14px !important;
+  box-shadow: var(--hls-shadow) !important;
+  overflow: hidden;
+}
+
+.monaco-workbench .quick-input-widget .monaco-inputbox {
+  border-radius: 9px !important;
+}
+
+.monaco-workbench .quick-input-list .monaco-list-row {
+  border-radius: 8px;
+}
+
+.monaco-workbench .quick-input-list .monaco-list-rows {
+  padding: 0 2px;
+}
+
+.context-view .monaco-menu-container,
+.context-view .monaco-menu,
+.monaco-workbench .monaco-menu-container {
+  border-radius: 10px !important;
+  box-shadow: var(--hls-shadow) !important;
+}
+
+.monaco-menu .monaco-action-bar.vertical .action-menu-item {
+  border-radius: 6px;
+}
+
+.monaco-workbench .notifications-toasts .notification-toast,
+.monaco-workbench .notifications-center {
+  border-radius: 12px !important;
+  box-shadow: var(--hls-shadow) !important;
+}
+
+.monaco-workbench .notifications-toasts .notification-toast > .notifications-list-container,
+.monaco-workbench .notifications-center .notifications-list-container {
+  border-radius: 12px;
+}
+
+.monaco-dialog-box {
+  border-radius: 14px !important;
+  box-shadow: var(--hls-shadow) !important;
+}
+
+.monaco-hover,
+.monaco-workbench .workbench-hover {
+  border-radius: 10px !important;
+  box-shadow: var(--hls-shadow) !important;
+}
+
+.monaco-editor .suggest-widget,
+.monaco-editor .suggest-details,
+.monaco-editor .parameter-hints-widget,
+.monaco-editor .find-widget,
+.monaco-editor .rename-box,
+.monaco-editor .peekview-widget {
+  border-radius: 10px !important;
+}
+
+.monaco-editor .suggest-widget,
+.monaco-editor .suggest-details,
+.monaco-editor .find-widget {
+  box-shadow: var(--hls-shadow) !important;
+}
+
+.monaco-editor .suggest-widget .monaco-list .monaco-list-row {
+  border-radius: 6px;
+}
+
+/* inputs and buttons */
+.monaco-workbench .monaco-inputbox,
+.monaco-workbench .monaco-select-box,
+.monaco-workbench .monaco-button {
+  border-radius: 7px;
+}
+
+/* ---------------------------------------------------------------- lists */
+
+.monaco-workbench .part.sidebar .monaco-list .monaco-list-row,
+.monaco-workbench .part.auxiliarybar .monaco-list .monaco-list-row,
+.monaco-workbench .part.panel .monaco-list .monaco-list-row {
+  border-radius: 6px;
+}
+
+.monaco-workbench .part.sidebar .monaco-list .monaco-scrollable-element > .monaco-list-rows,
+.monaco-workbench .part.panel .monaco-list .monaco-scrollable-element > .monaco-list-rows {
+  padding: 0 calc(var(--hls-gap) + 2px);
+  box-sizing: border-box;
+}
+
+.monaco-workbench .pane-header {
+  border-radius: 6px;
+}
+
+/* activity bar on top: icons as soft pills */
+.monaco-workbench .part.sidebar > .title > .composite-bar-container .action-item,
+.monaco-workbench .part.auxiliarybar > .title > .composite-bar-container .action-item,
+.monaco-workbench .part.panel > .title .composite-bar .action-item {
+  border-radius: 7px;
+}
+
+/* ---------------------------------------------------------------- scrollbars */
+
+.monaco-scrollable-element > .scrollbar > .slider {
+  border-radius: 999px;
+}
+
+.monaco-scrollable-element > .scrollbar.vertical > .slider {
+  left: 2px !important;
+  width: calc(100% - 4px) !important;
+}
+
+.monaco-scrollable-element > .scrollbar.horizontal > .slider {
+  top: 2px !important;
+  height: calc(100% - 4px) !important;
+}
+
+/* ---------------------------------------------------------------- status bar */
+
+.monaco-workbench .part.statusbar > .items-container > .statusbar-item > .statusbar-item-label {
+  border-radius: 6px;
+}
+
+/* ---------------------------------------------------------------- terminal */
+
+.monaco-workbench .part.panel .terminal-outer-container,
+.monaco-workbench .part.panel .xterm {
+  padding-left: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monaco-workbench * {
+    transition: none !important;
+  }
+}
