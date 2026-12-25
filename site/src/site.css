@@ -214,8 +214,21 @@ kbd { display: inline-block; line-height: 1; padding: 4px 7px 5px; border: 1px s
 .pipe h3 { font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; margin-top: 26px; }
 .pipe p { color: var(--ink2); margin-top: 10px; font-size: 16px; }
 .pipe code { color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; }
-.build-note { margin-top: 64px; color: var(--ink2); font-size: 15px; }
-.build-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
+
+/* OWN: how to build it yourself. The commands sit in a terminal panel like Studio's. */
+.own-source { margin-top: 26px; }
+.own-source a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 22px; border-radius: 999px; background: var(--ink); color: var(--page); font-weight: 600; font-size: 16px; }
+.own-source a:hover { background: var(--red); }
+.own-steps { display: grid; gap: 40px; counter-reset: own; }
+.own-steps > li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 20px; counter-increment: own; }
+.own-steps > li::before { content: counter(own); grid-row: 1 / span 3; font-size: 30px; font-weight: 650; letter-spacing: -0.03em; line-height: 1.05; color: var(--red-text); }
+.own-steps > li > * { grid-column: 2; }
+.own-steps h3 { font-size: 24px; letter-spacing: -0.02em; line-height: 1.2; }
+.own-steps p { color: var(--ink2); margin-top: 10px; font-size: 16px; max-width: 34em; }
+.own-steps p code { color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; }
+.term { margin: 16px 0 4px; padding: 20px 22px; background: var(--band); border: 1px solid var(--rule); border-radius: 12px; }
+.term code { display: block; font-size: 14px; line-height: 1.75; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.own-end { margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--rule); color: var(--ink2); font-size: 15px; max-width: 42em; }
 
 /* FOOTER */
 .foot { padding: 80px 0 36px; background: var(--band); border-top: 1px solid var(--rule); transition: background-color 0.3s; }
@@ -273,7 +286,10 @@ kbd { display: inline-block; line-height: 1; padding: 4px 7px 5px; border: 1px s
   .pipe li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 18px; }
   .pipe-n { grid-row: 1 / span 2; }
   .pipe h3 { margin-top: 9px; font-size: 20px; }
-  .build-note { margin-top: 44px; }
+  .own-steps > li { grid-template-columns: 30px minmax(0, 1fr); column-gap: 14px; }
+  .own-steps h3 { font-size: 21px; }
+  .own-steps > li::before { font-size: 26px; }
+  .term { padding: 16px; }
   .brand-big { font-size: 22px; }
   .foot-tag { font-size: 16px; }
   .foot-imprint { flex-direction: column; gap: 4px; }

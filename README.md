@@ -73,6 +73,28 @@ Studio run side by side without sharing anything. Uninstalling keeps your settin
 The installer is not code-signed. A locally built file carries no Mark of the Web, so SmartScreen
 does not ask.
 
+## Your own version
+
+Colors: edit the palettes in `scripts/gen-themes.mjs` and run `npm run themes`. Layout:
+`branding/workbench.css`. Then `npm run dist` again. For a build that stays on your own machine that
+is all.
+
+Before you publish a version, give it its own identity. Otherwise it calls itself HelveticLabs
+Studio, shares settings with it, and its setup file replaces an installed Studio instead of sitting
+next to it. The name and the IDs are in these places:
+
+| Where | What to change |
+| --- | --- |
+| `branding/product.json` | Every name, folder, mutex and protocol, and new GUIDs for the five `AppId` and `clsid` values. |
+| `installer/studio.iss` | `AppName`, `AppExe`, `AppPublisher`, `AppId` (the same GUID as `win32x64UserAppId`), `AppMutex`, `OutputBaseFilename`, the `AppUserModelID`s and the registry keys. |
+| `scripts/build.mjs`, `scripts/installer.mjs`, `scripts/lib/launch.mjs`, `scripts/import-vscode-settings.mjs` | The exe name, the build folder and the data folders. |
+| `extensions/helveticlabs-studio-core/` | The display name in `package.json` and the messages in `src/`. The folder and the setting names can stay. |
+| `scripts/make-icons.py` | The icon: redraw it and run `npm run icons`. |
+
+`git grep -i "helveticlabs.\?studio"` finds what is left, spelled with a space, a dot, a hyphen or
+nothing in between; `npm test` checks the name in `product.json`, so change it in
+`tests/brand.test.mjs` too. New GUIDs come from PowerShell: `[guid]::NewGuid()`.
+
 ## Site
 
 <https://studio.helveticlabs.org> is the static page in `site/`, on the Vercel project
