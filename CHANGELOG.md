@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Studio is open source under the MIT license: the code is on GitHub, and the website links it.
 - The website studio.helveticlabs.org has its own look: dark Graphite by default with a Paper
   switch for the whole page, a red title with an editor caret, a bar like the editor's tabs, the
   ridge from the icon above the first screenshot, and a "What's inside" tour whose picture changes

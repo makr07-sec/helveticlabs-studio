@@ -10,6 +10,10 @@ version bump and a rebuild.
 
 Site: <https://studio.helveticlabs.org>
 
+It is a personal project, open source under the MIT license. Take it, change it, build your own.
+There is no ready-made installer to download: build it yourself with the two commands below.
+Issues and ideas are welcome, but there is no support promise and no roadmap.
+
 ## What is different from VS Code
 
 - **Name, icon, colors:** HelveticLabs Studio, a graphite and Swiss-red icon, the themes
@@ -34,6 +38,8 @@ Site: <https://studio.helveticlabs.org>
 Windows, Node 22+.
 
 ```sh
+git clone https://github.com/makr07-sec/helveticlabs-studio.git
+cd helveticlabs-studio
 npm ci
 npm run build       # build/HelveticLabsStudio-win32-x64/ (about 20 s; downloads VSCodium once)
 npm run installer   # dist/HelveticLabsStudio-Setup-<version>.exe (about 7 min, lzma2/max)
@@ -106,7 +112,12 @@ upstream.json      pinned VSCodium version + sha256
 ## Legal
 
 - Code - OSS and VSCodium are MIT licensed; their license and third-party notices ship unchanged
-  in `resources/app`. Studio's own code is MIT too (see `LICENSE`).
+  in `resources/app`. Studio's own code is MIT too (see `LICENSE`). That license covers the code in
+  this repository; the VSCodium binaries the build downloads, the fonts and the extensions
+  installed at runtime keep their own (see `THIRD_PARTY_NOTICES.md`).
+- The names HelveticLabs and HelveticLabs Studio and the icon stand for this project. If you
+  publish your own version, give it another name and icon (`branding/product.json`,
+  `scripts/make-icons.py`).
 - Studio is not affiliated with or endorsed by Microsoft. It does not use the name or logo of
   Visual Studio Code, and it never talks to the Microsoft Marketplace (its terms allow Microsoft
   products only). Extensions come from [Open VSX](https://open-vsx.org).

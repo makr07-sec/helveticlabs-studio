@@ -32,8 +32,8 @@ Plus a short project page at **studio.helveticlabs.org** (phase 6).
 Still open, ask the owner when you get there:
 1. Should the site offer a download? The default is no: it is a personal project, and the page
    only presents it.
-2. Should the GitHub repo be private or public? The default is private, so the site has no
-   "Source" link.
+2. Should the GitHub repo be private or public? **Decided 2026-12-25: public, MIT.** The site
+   links the source and still offers no installer.
 3. Should Studio get an entry in the WIKI `hub.json` registry? The default is no while it is
    private.
 
@@ -67,7 +67,7 @@ feature), switch to a source build then. The same branding pieces carry over.
 
 ## Phase 0 — done (2026-12-04, not committed)
 
-Repo `~/Desktop/Personal Proj/helveticlabs-studio`, `git init` on `main`, nothing committed yet.
+Repo `helveticlabs-studio`, `git init` on `main`, nothing committed yet.
 
 - `package.json` with scripts and devDependencies (installed): `innosetup@6.4.1` (ISCC.exe in
   `node_modules/innosetup/bin`), `rcedit@5.0.2` (ESM, `import { rcedit } from "rcedit"`),
@@ -346,7 +346,7 @@ plus the sha256 of the new zip (from the `.sha256` asset).
   keys above, set `helveticlabsStudio.projectsRoot`.
 - Write `%APPDATA%\HelveticLabs Studio\User\settings.json` only if it is missing (with `--force`,
   merge and keep a .bak). Copy `snippets/`.
-- Run it for the owner with `--projects-root "%USERPROFILE%\Desktop\Personal Proj"`.
+- Run it for the owner with `--projects-root "<folder with the projects>"`.
 
 **Test on the real install** (write each as a test case in ManualTestPlans.md, from TC-001):
 - Install, start, and the first run installs every extension. Claude Code sits in the right side
