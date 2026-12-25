@@ -160,6 +160,10 @@ and Claude Code (Anthropic).
   width; the caret blinks a few times after loading, then stays. With "reduce motion" turned on
   in the system it does not blink.
 
+- [ ] **TC-031** Open the site at 1440 px and at 320 px and go to "How it's built" and the footer.
+  → The note says Studio is open source (MIT) with no ready-made installer; "source on GitHub" and
+  "Source on GitHub" in the footer open the public repository. Nothing is cut off.
+
 ## Smoke test
 
 TC-001, TC-003, TC-005, TC-006, TC-009, TC-014, TC-015, TC-016.

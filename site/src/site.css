@@ -215,6 +215,7 @@ kbd { display: inline-block; line-height: 1; padding: 4px 7px 5px; border: 1px s
 .pipe p { color: var(--ink2); margin-top: 10px; font-size: 16px; }
 .pipe code { color: var(--ink); background: var(--sheet); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; }
 .build-note { margin-top: 64px; color: var(--ink2); font-size: 15px; }
+.build-note a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 
 /* FOOTER */
 .foot { padding: 80px 0 36px; background: var(--band); border-top: 1px solid var(--rule); transition: background-color 0.3s; }
