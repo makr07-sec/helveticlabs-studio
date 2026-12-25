@@ -52,6 +52,7 @@
           <a href="#inside" data-tab="inside">Inside</a>
           <a href="#privacy" data-tab="privacy">Privacy</a>
           <a href="#build" data-tab="build">How it's built</a>
+          <a href="#own" data-tab="own">Build your own</a>
         </nav>
         <div class="theme theme-bar" role="group" aria-label="Theme of the page and the screenshots">
           <button type="button" data-theme="dark" aria-pressed="true">Graphite</button>
@@ -68,6 +69,7 @@
       <a href="#inside">Inside</a>
       <a href="#privacy">Privacy</a>
       <a href="#build">How it's built</a>
+      <a href="#own">Build your own</a>
     </div>
 
     <main id="main">
@@ -268,7 +270,40 @@
               <p>Per-user install, no admin rights, "Open with" in Explorer and a <code>studio</code> command for the terminal.</p>
             </li>
           </ol>
-          <p class="build-note">Open source under the MIT license. There is no ready-made installer: take the <a href="https://github.com/makr07-sec/helveticlabs-studio" rel="noopener">source on GitHub</a> and build your own with two commands.</p>
+        </div>
+      </section>
+      <section id="own" class="sec own">
+        <div class="wrap split">
+          <header class="sec-head">
+            <h2>Build your own.</h2>
+            <p class="sec-note">Studio is open source under the MIT license. Use it, change it, make it yours, at work too.</p>
+            <p class="own-source"><a href="https://github.com/makr07-sec/helveticlabs-studio" rel="noopener">Source on GitHub</a></p>
+          </header>
+          <div>
+            <ol class="own-steps">
+              <li>
+                <h3>Have three things ready</h3>
+                <p>Windows 10 or 11, Git and Node.js 22 or newer. Claude Code signs in with your own Claude account.</p>
+              </li>
+              <li>
+                <h3>Run four commands</h3>
+                <pre class="term" tabindex="0" aria-label="Commands to build Studio"><code>git clone https://github.com/makr07-sec/helveticlabs-studio.git
+cd helveticlabs-studio
+npm ci
+npm run dist</code></pre>
+                <p>The last one downloads VSCodium, builds Studio and packs the installer. Allow about ten minutes.</p>
+              </li>
+              <li>
+                <h3>Install it</h3>
+                <p>Start the setup file in the <code>dist</code> folder. It needs no admin rights and leaves VS Code and its settings alone.</p>
+              </li>
+              <li>
+                <h3>Make it yours</h3>
+                <p>Colors and layout are two files. If you publish your version, give it its own name, icon and app IDs; the readme lists every place.</p>
+              </li>
+            </ol>
+            <p class="own-end">There is no ready-made installer to download, no support promise and no roadmap. Bug reports and ideas are welcome on GitHub.</p>
+          </div>
         </div>
       </section>
     </main>

@@ -160,9 +160,10 @@ and Claude Code (Anthropic).
   width; the caret blinks a few times after loading, then stays. With "reduce motion" turned on
   in the system it does not blink.
 
-- [ ] **TC-031** Open the site at 1440 px and at 320 px and go to "How it's built" and the footer.
-  → The note says Studio is open source (MIT) with no ready-made installer; "source on GitHub" and
-  "Source on GitHub" in the footer open the public repository. Nothing is cut off.
+- [ ] **TC-031** Open the site at 1440 px and at 320 px and click "Build your own" in the bar (phone:
+  in the menu). → The section says Studio is open source (MIT) with no ready-made installer and lists
+  four steps with the commands; its button and "Source on GitHub" in the footer open the public
+  repository. The commands wrap on a phone, nothing is cut off.
 
 ## Smoke test
 
